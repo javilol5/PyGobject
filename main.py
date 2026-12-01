@@ -15,14 +15,14 @@ class FiestraPrincipal(Gtk.ApplicationWindow):
 
         caixaV = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
 
-        lblEtiqueta = Gtk.Label(label = "Escribe tu nombre")
+        self.lblEtiqueta = Gtk.Label(label = "Escribe tu nombre")
         self.txtSaludo = Gtk.Entry()
         self.txtSaludo.connect("activate", self.on_txtSaudo_clicked)
 
 
         self.btnSaludo = Gtk.Button(label="Saludos")
         self.btnSaludo.connect("clicked", self.on_btnSaludo_clicked)
-        caixaV.append(lblEtiqueta)
+        caixaV.append(self.lblEtiqueta)
         caixaV.append(self.txtSaludo)
         caixaV.append(self.btnSaludo)
 
