@@ -25,7 +25,7 @@ class FiestraPrincipal(Gtk.ApplicationWindow):
         self.chkEscala = Gtk.CheckButton(label = "Activado")
         self.chkCombo = Gtk.CheckButton(label = "Activado")
 
-        caixaBox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        caixaBox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
 
         self.rbtUn = Gtk.CheckButton(label = "Un")
         self.rbtDous = Gtk.CheckButton(label = "Dous")
@@ -45,7 +45,7 @@ class FiestraPrincipal(Gtk.ApplicationWindow):
 
         maia.attach(self.sclEscala,1,1,1,1)
         maia.attach_next_to(self.chkEscala,self.sclEscala, Gtk.PositionType.RIGHT, 1, 1)
-        maia.attach_next_to(self.cmbValores, self.sclEscala, Gtk.PositionType.RIGHT, 1, 1)
+        maia.attach_next_to(caixaBox, self.chkEscala, Gtk.PositionType.RIGHT, 1, 3)
         maia.attach_next_to(self.cmbValores,self.sclEscala, Gtk.PositionType.BOTTOM, 1, 1)
         maia.attach_next_to(self.chkCombo,self.cmbValores, Gtk.PositionType.RIGHT, 1, 1)
         maia.attach_next_to(self.lbrBarra,self.cmbValores, Gtk.PositionType.BOTTOM, 1, 1)
