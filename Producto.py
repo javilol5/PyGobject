@@ -77,6 +77,15 @@ class FiestraPrincipal(Gtk.ApplicationWindow):
         columna.set_expand(expandir)
         self.vista_columna.append_column(columna)
 
+    def _engadir_columna_numerica(self, titulo, propiedade, formato="{:.2f}"):
+        fabrica = Gtk.SignalListItemFactory()
+        fabrica.connect("setup", lambda f, item: item.set_child(Gtk.Label(xalign=0,margin_start=6,margin_end=6)))
+        fabrica.connect("bind", lambda f, item: item.get_child().set_text(formato.format(getattr(item.get_item(), propiedade))))
+
+        columna = Gtk.ColumnViewColumn(title=titulo, factory=fabrica)
+        columna.set_expand(expandir)
+        self.vista_columna.append_column(columna)
+
 
 
 class MinhaAplicacion(Gtk.Application):
