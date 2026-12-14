@@ -73,6 +73,9 @@ class FiestraPrincipal(Gtk.ApplicationWindow):
         fabrica.connect("setup", lambda f, item: item.set_child(Gtk.Label(xalign=0,margin_start=6,margin_end=6)))
         fabrica.connect("bind", lambda f, item: item.get_child().set_text(str(getattr(item.get_item(), propiedade))))
 
+        columna = Gtk.ColumnViewColumn(title=titulo, factory=fabrica)
+        columna.set_expand(expandir)
+        self.vista_columna.append_column(columna)
 
 
 
